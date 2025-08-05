@@ -1,13 +1,13 @@
 from typing import Dict, List
 
-from timing_point import TimingPoint
-import parser as parser
+from models import TimingPoint
+from utils import file_parser
 
 def main():
-    with open("./reanimate.osu", 'r') as file:
+    with open("./assets/reanimate.osu", 'r') as file:
         file_content: str = file.read() 
 
-    sections: Dict[str, list] = parser.get_sections(file_content)
+    sections: Dict[str, list] = file_parser.get_sections(file_content)
 
     # Timing Point Setup
 
