@@ -1,6 +1,6 @@
 from typing import Dict, List
 
-from classes import TimingPoint
+from timing_point import TimingPoint
 import parser as parser
 
 def main():
