@@ -13,8 +13,6 @@ def main():
 
     timing_point_lines: List[str] = sections.get("TimingPoints")
     timing_points: List[TimingPoint] = [TimingPoint.from_line(line) for line in timing_point_lines] 
-    for timing_point in timing_points:
-        print(timing_point)
 
     # Hit Object Setup
 
