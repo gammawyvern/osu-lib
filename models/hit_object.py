@@ -42,16 +42,23 @@ class HitObject:
 
     @staticmethod
     def from_line(line: str) -> HitObject:
-        values: List[str] = line.split(',')
-        object_params: str = ','.join(values[5:-1])
+        params: List[str] = line.split(',')
+
+        try:
+            hit_sample: HitSample = HitSample.from_line(params[-1])
+            object_params: str = ','.join(params[5:-1])
+        except:
+            hit_sample: HitSample = HitSample.from_line("0:0:0:0:")
+            object_params: str = ','.join(params[5:])
+
         hit_object: HitObject = HitObject(
-            x=int(values[0]),
-            y=int(values[1]),
-            time=int(values[2]),
-            type=int(values[3]),
-            hit_sound=int(values[4]),
+            x=int(params[0]),
+            y=int(params[1]),
+            time=int(params[2]),
+            type=int(params[3]),
+            hit_sound=int(params[4]),
             # Unknown number of object params skipped here
-            hit_sample=HitSample.from_line(values[-1])
+            hit_sample=hit_sample
         )
 
         if hit_object.type & _CIRCLE_FLAG_BIT:
@@ -124,26 +131,28 @@ class Slider(HitObject):
     @staticmethod
     def from_hit_object(hit_object: HitObject, object_params: str):
         object_params_list: List[str] = object_params.split(',')
-        if len(object_params_list) != 5:
-            raise Exception(f"Slider object params invalid: {object_params}")
 
-        slides: int = int(object_params_list[1])
+        match len(object_params_list):
+            case 3:
+                edge_sounds: List[int] = []
+                edge_sets: List[EdgeSet] = []
+            case 5:
+                edge_sounds: List[int] = [int(edge_sound) for edge_sound in object_params_list[3].split('|')]
+                edge_sets: List[EdgeSet] = [EdgeSet.from_line(line) for line in object_params_list[4].split('|')] 
+            case _:
+                raise Exception(f"Slider object params invalid: {object_params}")
 
         curve_params_list: List[str] = object_params_list[0].split("|")
         if len(curve_params_list) < 2:
             raise Exception(f"Slider curve params invalid: {object_params}")
 
         curve_points: List[CurvePoint] = [CurvePoint.from_line(line) for line in curve_params_list[1:]]
-        edge_sounds: List[int] = [int(edge_sound) for edge_sound in object_params_list[3].split('|')]
-        edge_sets: List[EdgeSet] = [EdgeSet.from_line(line) for line in object_params_list[4].split('|')] 
-        if slides + 1 != len(edge_sounds) or slides + 1 != len(edge_sets):
-            raise Exception(f"Slider edge lists unequal length: {object_params}")
 
         return Slider(
             **hit_object.__dict__,
             curve_type=curve_params_list[0],
             curve_points=curve_points,
-            slides=slides,
+            slides=int(object_params_list[1]),
             length=float(object_params_list[2]),
             edge_sounds=edge_sounds,
             edge_sets=edge_sets
