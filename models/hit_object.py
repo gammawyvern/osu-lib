@@ -43,16 +43,28 @@ class HitObject:
         hit_object_type: int = int(line.split(',')[3])
 
         if hit_object_type & _CIRCLE_FLAG_BIT:
-            from .circle import Circle
             return Circle.from_line(line)
 
         if hit_object_type & _SLIDER_FLAG_BIT:
-            from .slider import Slider
             return Slider.from_line(line)
 
         if hit_object_type & _SPINNER_FLAG_BIT:
-            from .spinner import Spinner
             return Spinner.from_line(line)
         
         raise Exception(f"Hit Object line type invalid: {type}")
+
+@dataclass
+class Circle(HitObject):
+    def from_line(line: str) -> Circle:
+        pass
+
+@dataclass
+class Slider(HitObject):
+    def from_line(line: str) -> Slider:
+        pass
+
+@dataclass
+class Spinner(HitObject):
+    def from_line(line: str) -> Spinner:
+        pass
 

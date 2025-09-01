@@ -1,9 +1,6 @@
 from .timing_point import TimingPoint
 
-from .hit_object import HitObject, HitSample
-from .circle import Circle
-from .slider import Slider
-from .spinner import Spinner 
+from .hit_object import HitSample, HitObject, Circle, Slider, Spinner
 
 __all__ = [
     "TimingPoint",
