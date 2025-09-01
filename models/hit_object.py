@@ -4,6 +4,12 @@ from typing import List
 
 # Base Hit Object
 
+def format_attribute(attribute: any) -> str:
+    if isinstance(attribute, float):
+        return f"{attribute:g}"
+
+    return str(attribute)
+
 @dataclass
 class HitSample:
     normal_set: int
@@ -96,7 +102,7 @@ class Circle(HitObject):
             self.x, self.y, self.time, self.type, self.hit_sound, self.hit_sample
         ]
 
-        return ','.join(map(str, attributes))
+        return ','.join(map(format_attribute, attributes))
 
 # Slider Hit Object
 
@@ -182,15 +188,15 @@ class Slider(HitObject):
     def __str__(self):
         attributes: List[any] = [
             self.x, self.y, self.time, self.type, self.hit_sound,
-            '|'.join(map(str, [self.curve_type] + self.curve_points)),
+            '|'.join(map(format_attribute, [self.curve_type] + self.curve_points)),
             self.slides,
             self.length,
-            '|'.join(map(str, self.edge_sounds)),
-            '|'.join(map(str, self.edge_sets)),
+            '|'.join(map(format_attribute, self.edge_sounds)),
+            '|'.join(map(format_attribute, self.edge_sets)),
             self.hit_sample
         ]
 
-        return ','.join(map(str, attributes))
+        return ','.join(map(format_attribute, attributes))
 
 # Spinner Hit Object
 
@@ -216,5 +222,5 @@ class Spinner(HitObject):
             self.hit_sample
         ]
 
-        return ','.join(map(str, attributes))
+        return ','.join(map(format_attribute, attributes))
 
