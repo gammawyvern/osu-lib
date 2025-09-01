@@ -46,7 +46,7 @@ class HitObject:
     @staticmethod
     def from_line(line: str) -> HitObject:
         values: List[str] = line.split(',')
-        object_params: str = ''.join(values[5:-1])
+        object_params: str = ','.join(values[5:-1])
         hit_object: HitObject = HitObject(
             x=int(values[0]),
             y=int(values[1]),
