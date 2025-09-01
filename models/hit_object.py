@@ -182,7 +182,7 @@ class Slider(HitObject):
     def __str__(self):
         attributes: List[any] = [
             self.x, self.y, self.time, self.type, self.hit_sound,
-            # TODO: curve type + curve points (only thing not , delimitated)
+            '|'.join(map(str, [self.curve_type] + self.curve_points)),
             self.slides,
             self.length,
             '|'.join(map(str, self.edge_sounds)),
