@@ -1,5 +1,6 @@
 from __future__ import annotations
 from dataclasses import dataclass
+from typing import List
 
 @dataclass
 class HitSample:
@@ -11,7 +12,7 @@ class HitSample:
 
     @staticmethod
     def from_line(line: str) -> HitSample:
-        values: str[] = line.split(':')
+        values: List[str] = line.split(':')
         if len(values) != 5:
             raise Exception(f"Hit Sample string was incorrect: {values}")
 

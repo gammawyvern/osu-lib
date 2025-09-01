@@ -1,6 +1,6 @@
 from typing import Dict, List
 
-from models import TimingPoint
+from models import TimingPoint, HitObject
 from utils import file_parser
 
 def main():
@@ -15,6 +15,7 @@ def main():
 
     # Hit Object Setup
     hit_object_lines: List[str] = sections.get("HitObjects")
+    hit_objects: List[HitObject] = [HitObject.from_line(line) for line in hit_object_lines]
 
 if __name__ == "__main__":
     main()

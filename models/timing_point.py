@@ -13,7 +13,7 @@ class TimingPoint:
     uninherited: bool
     effects: int
 
-    @classmethod
+    @staticmethod
     def from_line(line: str) -> TimingPoint:
         values: List[str] = line.split(',')
         if len(values) != 8:
