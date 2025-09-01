@@ -25,7 +25,7 @@ class TimingPoint:
             meter=int(values[2]),
             sample_set=int(values[3]),
             sample_index=int(values[4]),
-            volume=int(values[5])
+            volume=int(values[5]),
             uninherited=(values[6] != "0"),
             effects=int(values[7])
         )
