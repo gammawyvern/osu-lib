@@ -14,9 +14,6 @@ class HitSample:
 
     @staticmethod
     def from_line(line: str) -> HitSample:
-        if not line:
-            line = "0:0:0:0:"
-
         values: List[str] = line.split(':')
         if len(values) != 5:
             raise Exception(f"Hit Sample string was incorrect: {values}")
