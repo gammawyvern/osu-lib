@@ -12,6 +12,9 @@ class HitSample:
 
     @staticmethod
     def from_line(line: str) -> HitSample:
+        if not line:
+            line = "0:0:0:0:"
+
         values: List[str] = line.split(':')
         if len(values) != 5:
             raise Exception(f"Hit Sample string was incorrect: {values}")
@@ -40,6 +43,11 @@ class HitObject:
 
     @staticmethod
     def from_line(line: str) -> HitObject:
+
+        hit_object: HitObject = HitObject(
+            x=
+        )
+
         hit_object_type: int = int(line.split(',')[3])
 
         if hit_object_type & _CIRCLE_FLAG_BIT:
