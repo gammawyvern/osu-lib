@@ -74,6 +74,9 @@ class HitObject:
             return Spinner.from_hit_object(hit_object, object_params)
         
         raise Exception(f"Hit Object line type invalid: {type}")
+    
+    def __str__(self):
+        raise Exception("Cannot stringify base HitObject type")
 
 # Circle Hit Object
 
@@ -87,6 +90,13 @@ class Circle(HitObject):
         return Circle(
             **hit_object.__dict__
         )
+    
+    def __str__(self):
+        attributes: List[any] = [
+            self.x, self.y, self.time, self.type, self.hit_sound, self.hit_sample
+        ]
+
+        return ','.join(map(str, attributes))
 
 # Slider Hit Object
 
@@ -169,6 +179,18 @@ class Slider(HitObject):
             edge_sets=edge_sets
         )
 
+    def __str__(self):
+        attributes: List[any] = [
+            self.x, self.y, self.time, self.type, self.hit_sound,
+            # TODO: curve type + curve points (only thing not , delimitated)
+            self.slides,
+            self.length,
+            '|'.join(map(str, self.edge_sounds)),
+            '|'.join(map(str, self.edge_sets)),
+            self.hit_sample
+        ]
+
+        return ','.join(map(str, attributes))
 
 # Spinner Hit Object
 
@@ -186,4 +208,13 @@ class Spinner(HitObject):
             **hit_object.__dict__,
             end_time=int(object_params_list[0])
         )
+
+    def __str__(self):
+        attributes: List[any] = [
+            self.x, self.y, self.time, self.type, self.hit_sound,
+            self.end_time,
+            self.hit_sample
+        ]
+
+        return ','.join(map(str, attributes))
 
