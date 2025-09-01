@@ -38,41 +38,58 @@ class HitObject:
     time: int
     type: int
     hit_sound: int
-    # Object Params skipped here
+    # Object params skipped here
     hit_sample: HitSample
 
     @staticmethod
     def from_line(line: str) -> HitObject:
-
+        values: List[str] = line.split(',')
+        object_params: str = ''.join(values[5:-1])
         hit_object: HitObject = HitObject(
-            x=
+            x=int(values[0]),
+            y=int(values[1]),
+            time=int(values[2]),
+            type=int(values[3]),
+            hit_sound=int(values[4]),
+            # Unknown number of object params skipped here
+            hit_sample=HitSample.from_line(values[-1])
         )
 
-        hit_object_type: int = int(line.split(',')[3])
+        if hit_object.type & _CIRCLE_FLAG_BIT:
+            return Circle.from_hit_object(hit_object, object_params)
 
-        if hit_object_type & _CIRCLE_FLAG_BIT:
-            return Circle.from_line(line)
+        if hit_object.type & _SLIDER_FLAG_BIT:
+            return Slider.from_hit_object(hit_object, object_params)
 
-        if hit_object_type & _SLIDER_FLAG_BIT:
-            return Slider.from_line(line)
-
-        if hit_object_type & _SPINNER_FLAG_BIT:
-            return Spinner.from_line(line)
+        if hit_object.type & _SPINNER_FLAG_BIT:
+            return Spinner.from_hit_object(hit_object, object_params)
         
         raise Exception(f"Hit Object line type invalid: {type}")
 
 @dataclass
 class Circle(HitObject):
-    def from_line(line: str) -> Circle:
-        pass
+    @staticmethod
+    def from_hit_object(hit_object: HitObject, object_params: str):
+        raise Exception(f"Not implemented.")
 
 @dataclass
 class Slider(HitObject):
-    def from_line(line: str) -> Slider:
-        pass
+    @staticmethod
+    def from_hit_object(hit_object: HitObject, object_params: str):
+        raise Exception(f"Not implemented.")
 
 @dataclass
 class Spinner(HitObject):
-    def from_line(line: str) -> Spinner:
-        pass
+    end_time: int
+
+    @staticmethod
+    def from_hit_object(hit_object: HitObject, object_params: str):
+        object_params_list: List[str] = object_params.split(',')
+        if len(object_params_list) != 1:
+            raise Exception(f"Spinner object params are invalid: {object_params}")
+
+        return Spinner(
+            **hit_object.__dict__,
+            end_time=int(object_params_list[0])
+        )
 
