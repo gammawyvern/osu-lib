@@ -26,6 +26,9 @@ class HitSample:
             filename=values[4]
         )
 
+    def __str__(self):
+        return f"{self.normal_set}:{self.additional_set}:{self.index}:{self.volume}:{self.filename}"
+
 _CIRCLE_FLAG_BIT = 1 << 0
 _SLIDER_FLAG_BIT = 1 << 1
 _SPINNER_FLAG_BIT = 1 << 3
@@ -103,6 +106,9 @@ class CurvePoint:
             y=int(values[1])
         )
 
+    def __str__(self):
+        return f"{self.x}:{self.y}"
+
 @dataclass
 class EdgeSet:
     normal_set: int
@@ -118,6 +124,9 @@ class EdgeSet:
             normal_set=int(values[0]),
             additional_set=int(values[1])
         )
+
+    def __str__(self):
+        return f"{self.normal_set}:{self.additional_set}"
 
 @dataclass
 class Slider(HitObject):
@@ -145,6 +154,8 @@ class Slider(HitObject):
         curve_params_list: List[str] = object_params_list[0].split("|")
         if len(curve_params_list) < 2:
             raise Exception(f"Slider curve params invalid: {object_params}")
+        if len(curve_params_list[0]) != 1:
+            raise Exception(f"Slider curve type invalid: {object_params}")
 
         curve_points: List[CurvePoint] = [CurvePoint.from_line(line) for line in curve_params_list[1:]]
 
