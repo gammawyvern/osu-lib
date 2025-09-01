@@ -5,5 +5,6 @@ from .hit_object import HitObject, HitSample
 
 @dataclass
 class Slider(HitObject):
-    pass
+    def from_line(line: str) -> Slider:
+        pass
 

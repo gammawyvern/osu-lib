@@ -24,6 +24,10 @@ class HitSample:
             filename=values[4]
         )
 
+_CIRCLE_FLAG_BIT = 1 << 0
+_SLIDER_FLAG_BIT = 1 << 1
+_SPINNER_FLAG_BIT = 1 << 3
+
 @dataclass
 class HitObject:
     x: int
@@ -36,6 +40,19 @@ class HitObject:
 
     @staticmethod
     def from_line(line: str) -> HitObject:
-        # Defer creation to correct class based on type
-        raise Exception(f"Not implemented.")
+        hit_object_type: int = int(line.split(',')[3])
+
+        if hit_object_type & _CIRCLE_FLAG_BIT:
+            from .circle import Circle
+            return Circle.from_line(line)
+
+        if hit_object_type & _SLIDER_FLAG_BIT:
+            from .slider import Slider
+            return Slider.from_line(line)
+
+        if hit_object_type & _SPINNER_FLAG_BIT:
+            from .spinner import Spinner
+            return Spinner.from_line(line)
+        
+        raise Exception(f"Hit Object line type invalid: {type}")
 

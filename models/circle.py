@@ -5,5 +5,6 @@ from .hit_object import HitObject, HitSample
 
 @dataclass
 class Circle(HitObject):
-    pass
+    def from_line(line: str) -> Circle:
+        pass
 
