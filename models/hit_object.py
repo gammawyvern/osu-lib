@@ -2,6 +2,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import List
 
+# Base Hit Object
+
 @dataclass
 class HitSample:
     normal_set: int
@@ -66,17 +68,67 @@ class HitObject:
         
         raise Exception(f"Hit Object line type invalid: {type}")
 
+# Circle Hit Object
+
 @dataclass
 class Circle(HitObject):
     @staticmethod
     def from_hit_object(hit_object: HitObject, object_params: str):
-        raise Exception(f"Not implemented.")
+        if object_params:
+            raise Exception(f"Circle object params should be empty: {object_params}")
+
+        return Circle(
+            **hit_object.__dict__
+        )
+
+# Slider Hit Object
+
+@dataclass
+class CurvePoint:
+    x: int
+    y: int
+
+    @staticmethod
+    def from_line(line: str) -> CurvePoint:
+        values: List[str] = line.split(':')
+        if len(values) != 2:
+            raise Exception(f"Curve point line invalid: {line}")
+
+        return CurvePoint(
+            x=int(values[0]),
+            y=int(values[1])
+        )
+
+@dataclass
+class EdgeSet:
+    normal_set: int
+    additional_set: int
+
+    @staticmethod
+    def from_line(line: str) -> EdgeSet:
+        values: List[str] = line.split(':')
+        if len(values) != 2:
+            raise Exception(f"Edge set line invalid: {line}")
+
+        return EdgeSet(
+            normal_set=int(values[0]),
+            additional_set=int(values[1])
+        )
 
 @dataclass
 class Slider(HitObject):
+    curve_type: str
+    curve_points: List[CurvePoint]
+    slides: int
+    length: float
+    edge_sounds: List[int]
+    edge_sets: List[EdgeSet]
+
     @staticmethod
     def from_hit_object(hit_object: HitObject, object_params: str):
         raise Exception(f"Not implemented.")
+
+# Spinner Hit Object
 
 @dataclass
 class Spinner(HitObject):
