@@ -37,12 +37,12 @@ class TimingPoint:
             effects=int(values[7])
         )
 
-        def __str__(self):
-            attributes: List[any] = [
-                self.time, self.beat_length, self.meter,
-                self.sample_set, self.sample_index,
-                self.volume, self.uninherited, self.effects
-            ] 
+    def __str__(self):
+        attributes: List[any] = [
+            self.time, self.beat_length, self.meter,
+            self.sample_set, self.sample_index,
+            self.volume, self.uninherited, self.effects
+        ] 
 
-            return ','.join(map(format_attribute, attributes))
+        return ','.join(map(format_attribute, attributes))
 
