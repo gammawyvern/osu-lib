@@ -1,12 +1,16 @@
+from .beatmap import Beatmap
 from .timing_point import TimingPoint
-
-from .hit_object import HitSample, HitObject, Circle, Slider, Spinner
+from .colour import ColourOption
+from .hit_object import HitObject, Circle, Slider, Spinner
 
 __all__ = [
+    "Beatmap",
+
     "TimingPoint",
 
+    "ColourOption",
+
     "HitObject",
-    "HitSample",
     "Circle",
     "Slider",
     "Spinner"
