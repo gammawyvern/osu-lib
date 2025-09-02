@@ -27,7 +27,7 @@ class Beatmap:
     hit_objects: List[HitObject]
 
     @staticmethod
-    def get_section(file_string: str, section_string: str) -> str:
+    def get_section(file_string: str, section_string: str) -> List[str]:
         file_lines: List[str] = [line.strip() for line in file_string.split('\n')]
         section_lines = file_lines[file_lines.index(f"[{section_string}]") + 1:]
         try:
@@ -35,7 +35,7 @@ class Beatmap:
         except:
             pass
 
-        return '\n'.join(section_lines)
+        return section_lines
 
     @staticmethod
     def from_string(string: str) -> Beatmap:
@@ -49,9 +49,9 @@ class Beatmap:
     def __str__(self):
         section_strings: List[str] = [
             self.file_format,
-            '\n'.join(["[TimingPoints]"] + self.hit_objects),
-            '\n'.join(["[Colours]"] + self.colours),
-            '\n'.join(["[HitObjects]"] + self.hit_objects)
+            '\n'.join(map(str, ["[TimingPoints]"] + self.hit_objects)),
+            '\n'.join(map(str, ["[Colours]"] + self.colours)),
+            '\n'.join(map(str, ["[HitObjects]"] + self.hit_objects))
         ]
 
         return '\n\n'.join(section_strings)
