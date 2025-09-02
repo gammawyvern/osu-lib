@@ -1,13 +1,11 @@
 from __future__ import annotations
 from dataclasses import dataclass
+from decimal import Decimal
 from typing import List
 
 # Base Hit Object
 
 def format_attribute(attribute: any) -> str:
-    if isinstance(attribute, float):
-        return f"{attribute:g}"
-
     return str(attribute)
 
 @dataclass
@@ -149,7 +147,7 @@ class Slider(HitObject):
     curve_type: str
     curve_points: List[CurvePoint]
     slides: int
-    length: float
+    length: Decimal
     edge_sounds: List[int]
     edge_sets: List[EdgeSet]
 
@@ -180,7 +178,7 @@ class Slider(HitObject):
             curve_type=curve_params_list[0],
             curve_points=curve_points,
             slides=int(object_params_list[1]),
-            length=float(object_params_list[2]),
+            length=Decimal(object_params_list[2]),
             edge_sounds=edge_sounds,
             edge_sets=edge_sets
         )
@@ -196,7 +194,8 @@ class Slider(HitObject):
             self.hit_sample
         ]
 
-        return ','.join(map(format_attribute, attributes))
+        attribute_strings = [attr for attr in map(format_attribute, attributes) if attr]
+        return ','.join(attribute_strings)
 
 # Spinner Hit Object
 
