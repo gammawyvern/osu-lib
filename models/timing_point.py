@@ -24,7 +24,7 @@ class TimingPoint:
     def from_line(line: str) -> TimingPoint:
         values: List[str] = line.split(',')
         if len(values) != 8:
-            raise Exception(f"Timing point line was incorrect: {values}")
+            raise Exception(f"Timing point line was incorrect: {line}")
 
         return TimingPoint(
             time=int(values[0]),
