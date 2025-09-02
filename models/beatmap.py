@@ -7,18 +7,6 @@ from .hit_object import HitObject
 from .colour import ColourOption
 
 
-_SECTION_MAP: Dict[str, Type] = {
-    # "General": ,
-    # "Editor": ,
-    # "Metadata": ,
-    # "Difficulty": ,
-    # "Events": ,
-    "TimingPoints": TimingPoint,
-    "Colours": ColourOption,
-    "HitObjects": HitObject,
-}
-
-
 @dataclass
 class Beatmap:
     file_format: str
@@ -49,7 +37,7 @@ class Beatmap:
     def __str__(self):
         section_strings: List[str] = [
             self.file_format,
-            '\n'.join(map(str, ["[TimingPoints]"] + self.hit_objects)),
+            '\n'.join(map(str, ["[TimingPoints]"] + self.timing_points)),
             '\n'.join(map(str, ["[Colours]"] + self.colours)),
             '\n'.join(map(str, ["[HitObjects]"] + self.hit_objects))
         ]
