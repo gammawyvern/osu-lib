@@ -46,7 +46,7 @@ class Beatmap:
         section_strings: List[str] = [
             self.file_format,
             str(self.general),
-            str(self.metadata)
+            str(self.metadata),
             str(self.difficulty),
             '\n'.join(map(str, ["[TimingPoints]"] + self.timing_points)),
             '\n'.join(map(str, ["[Colours]"] + self.colours)),
