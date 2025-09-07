@@ -8,6 +8,8 @@ def main():
 
     beatmap = Beatmap.from_string(file_content)
 
+    print(beatmap)
+
 if __name__ == "__main__":
     main()
 
