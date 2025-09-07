@@ -1,7 +1,7 @@
 from dataclasses import dataclass, fields
 from typing import Dict, List, Type
 
-from .section import Section, General, Metadata, Difficulty, TimingPoints, Colours, HitObjects
+from .sections import Section, General, Metadata, Difficulty, TimingPoints, Colours, HitObjects
 
 @dataclass
 class Beatmap:
