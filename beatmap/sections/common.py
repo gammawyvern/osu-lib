@@ -17,7 +17,7 @@ def get_option_name(attribute_name: str):
     return ''.join(word.capitalize() for word in attribute_name.split('_'))
 
 def get_option_value(option_name: str, option_type: str, option_lines: List[str]) -> Optional[any]:
-    option_pattern: str = re.compile(rf"^(?i:{re.escape(option_name)})\s*:(.*)$")
+    option_pattern: str = re.compile(rf"^{re.escape(option_name)}\s*:(.*)$")
     option_matches: list = [m for line in option_lines if (m := option_pattern.match(line))]
 
     match len(option_matches):
